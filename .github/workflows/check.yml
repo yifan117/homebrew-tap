@@ -16,4 +16,11 @@ jobs:
       - name: Verify release download checksum
         run: |
           brew tap yifan117/tap "$GITHUB_WORKSPACE"
+          brew trust --cask yifan117/tap/orbit
           brew fetch --cask yifan117/tap/orbit
+      - name: Verify installation and Apple signing
+        run: |
+          brew install --cask --appdir="$RUNNER_TEMP/orbit-apps" yifan117/tap/orbit
+          codesign --verify --deep --strict --verbose=1 "$RUNNER_TEMP/orbit-apps/Orbit.app"
+          xcrun stapler validate "$RUNNER_TEMP/orbit-apps/Orbit.app"
+          spctl --assess --type execute --verbose=2 "$RUNNER_TEMP/orbit-apps/Orbit.app"
