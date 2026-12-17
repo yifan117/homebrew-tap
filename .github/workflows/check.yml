@@ -29,6 +29,8 @@ jobs:
           Path(os.environ["ORBIT_TEST_TAP"], "Casks/orbit.rb").write_text(definition)
           PYTEST
       - name: Verify installation and Apple signing
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           version=$(python3 -c 'import json; print(json.load(open("release.json"))["version"])')
           bash scripts/verify_cask.sh "$version"

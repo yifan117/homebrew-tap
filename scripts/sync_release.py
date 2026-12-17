@@ -55,6 +55,9 @@ def choose_release(releases, current, verify_current=False):
         assets = [a for a in release.get("assets", []) if a.get("name") == "orbit-mac.zip" and a.get("state") == "uploaded"]
         if not assets:
             continue  # A release can be published before its archive finishes uploading.
+        installers = [a for a in release.get("assets", []) if a.get("name") == "Orbit.dmg" and a.get("state") == "uploaded"]
+        if not installers:
+            continue  # Keep the last complete release until its drag-to-install image is uploaded.
         if len(assets) != 1:
             raise ValueError("Ambiguous Orbit release asset")
         asset = assets[0]
@@ -67,7 +70,11 @@ def choose_release(releases, current, verify_current=False):
         size = asset.get("size", 0)
         if not isinstance(size, int) or not 0 < size <= MAX_SIZE:
             raise ValueError("Unexpected Orbit archive size")
-        candidates.append((key, {"version": version, "sha256": digest[7:], "url": url, "size": size}))
+        installer = installers[0]
+        installer_digest = installer.get("digest", "") or ""
+        if len(installers) != 1 or installer.get("browser_download_url") != f"https://github.com/{REPO}/releases/download/{tag}/Orbit.dmg" or not installer_digest.startswith("sha256:") or not SHA256.fullmatch(installer_digest[7:]):
+            raise ValueError("Invalid official Orbit disk image")
+        candidates.append((key, {"version": version, "sha256": digest[7:], "url": url, "size": size, "installer_sha256": installer_digest[7:]}))
     return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
@@ -149,7 +156,7 @@ def main():
     print(json.dumps(result, sort_keys=True))
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-            for key in ("changed", "verify", "version", "sha256"):
+            for key in ("changed", "verify", "version", "sha256", "installer_sha256"):
                 value = result.get(key, False if key in ("changed", "verify") else "")
                 output.write(f"{key}={str(value).lower() if isinstance(value, bool) else value}\n")
 

@@ -10,6 +10,7 @@ import urllib.error
 sys.path.insert(0, str(Path(__file__).parents[1] / "scripts"))
 from refresh_website import refresh, WEBSITE
 from release_manifest import manifest
+from verify_installer import installer_asset
 
 HOOK = "https://api.netlify.com/build_hooks/" + "a" * 24
 EXPECTED = {"version": "0.2.5-beta.15", "sha256": "b" * 64, "build": "24"}
@@ -51,6 +52,24 @@ class WebsiteTests(unittest.TestCase):
             raise urllib.error.HTTPError(WEBSITE, 503, "Unavailable", {}, None)
         with self.assertRaises(RuntimeError):
             refresh(EXPECTED, HOOK, outage)
+
+    def test_adding_an_installer_to_the_same_version_refreshes_the_site(self):
+        expected = {**EXPECTED, "installer": {"type": "dmg", "sha256": "c" * 64}}
+        calls = []
+        def opener(request, **kwargs):
+            calls.append(request)
+            return Reply(json.dumps(EXPECTED).encode())
+        self.assertTrue(refresh(expected, HOOK, opener))
+        self.assertEqual(len(calls), 2)
+
+    def test_installer_metadata_is_pinned_to_the_official_version(self):
+        version = EXPECTED["version"]
+        asset = {"name": "Orbit.dmg", "state": "uploaded", "size": 100, "digest": "sha256:" + "c" * 64,
+                 "browser_download_url": f"https://github.com/yifan117/yq-orbit/releases/download/v{version}/Orbit.dmg"}
+        self.assertEqual(installer_asset({"assets": [asset]}, version)["type"], "dmg")
+        for patch in ({"browser_download_url": "https://evil.test/Orbit.dmg"}, {"digest": "invalid"}, {"size": 0}):
+            with self.assertRaises(ValueError):
+                installer_asset({"assets": [{**asset, **patch}]}, version)
 
     def test_invalid_hook_cannot_receive_a_request(self):
         with self.assertRaises(ValueError):

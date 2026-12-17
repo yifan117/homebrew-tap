@@ -9,5 +9,11 @@
   "minimumSystemVersion": "14.0",
   "architecture": "arm64",
   "bundleIdentifier": "com.yifan117.Orbit",
-  "teamIdentifier": "3DGB376AF8"
+  "teamIdentifier": "3DGB376AF8",
+  "installer": {
+    "type": "dmg",
+    "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.4-beta.14.1/Orbit.dmg",
+    "sha256": "5acb54e145d15848b9db4755dbfe19567515e46323ebc942b6c4198ba4faa3c2",
+    "size": 7566556
+  }
 }

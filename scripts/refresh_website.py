@@ -21,7 +21,7 @@ def refresh(expected, hook, opener=urllib.request.urlopen):
         current = {}
     except (OSError, ValueError):
         raise RuntimeError("Could not check the website release; retry on the next sync") from None
-    if isinstance(current, dict) and all(current.get(key) == expected[key] for key in ("version", "sha256", "build")):
+    if isinstance(current, dict) and all(current.get(key) == expected.get(key) for key in ("version", "sha256", "build", "installer")):
         return False
     if not re.fullmatch(r"https://api\.netlify\.com/build_hooks/[a-f0-9]{24}", hook or ""):
         raise ValueError("Website build hook is missing or invalid")

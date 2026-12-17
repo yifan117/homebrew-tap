@@ -22,6 +22,8 @@ def release(version, **overrides):
         "assets": [{"name": "orbit-mac.zip", "state": "uploaded", "digest": "sha256:" + SHA, "size": 3,
                     "browser_download_url": f"https://github.com/{sync.REPO}/releases/download/v{version}/orbit-mac.zip"}],
     }
+    record["assets"].append({"name": "Orbit.dmg", "state": "uploaded", "digest": "sha256:" + SHA, "size": 3,
+                             "browser_download_url": f"https://github.com/{sync.REPO}/releases/download/v{version}/Orbit.dmg"})
     return {**record, **overrides}
 
 
@@ -44,6 +46,11 @@ class ReleaseSyncTests(unittest.TestCase):
         uploading = release("6.0.0")
         uploading["assets"][0]["state"] = "uploading"
         self.assertIsNone(sync.choose_release(records + [uploading, release(CURRENT)], CURRENT))
+
+    def test_release_waits_for_its_installer_upload(self):
+        record = release("0.2.5")
+        record["assets"] = record["assets"][:1]
+        self.assertIsNone(sync.choose_release([record], CURRENT))
 
     def test_no_downgrade_or_repeat_download(self):
         with patch.object(sync, "download_digest", side_effect=AssertionError("Unexpected download")):

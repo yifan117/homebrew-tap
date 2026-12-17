@@ -3,6 +3,7 @@ set -euo pipefail
 
 version="${1:?Pass the expected Orbit release version}"
 appdir="${RUNNER_TEMP:?Run this verifier in an isolated CI runner}/orbit-apps"
+if [[ -f release.json ]]; then cp release.json "$RUNNER_TEMP/previous-release.json"; fi
 export HOMEBREW_NO_AUTO_UPDATE=1
 
 brew style Casks/orbit.rb
@@ -29,3 +30,4 @@ lipo -archs "$app/Contents/MacOS/Orbit" | grep -w arm64
 xcrun stapler validate "$app"
 spctl --assess --type execute --verbose=2 "$app"
 python3 scripts/release_manifest.py "$app"
+python3 scripts/verify_installer.py "$app"
