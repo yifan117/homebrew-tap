@@ -20,3 +20,4 @@ test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Content
 lipo -archs "$app/Contents/MacOS/Orbit" | grep -w arm64
 xcrun stapler validate "$app"
 spctl --assess --type execute --verbose=2 "$app"
+python3 scripts/release_manifest.py "$app"
