@@ -1,0 +1,19 @@
+name: Check cask
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax and style
+        run: |
+          ruby -c Casks/orbit.rb
+          brew style Casks/orbit.rb
+      - name: Verify release download checksum
+        run: |
+          brew tap yifan117/tap "$GITHUB_WORKSPACE"
+          brew fetch --cask yifan117/tap/orbit
