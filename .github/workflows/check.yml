@@ -16,6 +16,18 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Check cask syntax
         run: ruby -c Casks/orbit.rb
+      - name: Reproduce a stale committed tap before candidate validation
+        run: |
+          brew tap yifan117/tap "$GITHUB_WORKSPACE"
+          export ORBIT_TEST_TAP="$(brew --repo yifan117/tap)"
+          python3 - <<'PYTEST'
+          import os, re
+          from pathlib import Path
+          definition = Path("Casks/orbit.rb").read_text()
+          definition = re.sub(r'^  version "[^"]+"$', '  version "0.2.4-beta.14"', definition, flags=re.M)
+          definition = re.sub(r'^  sha256 "[^"]+"$', '  sha256 "02c39ca51a435904bb5f1c09a455e88c5de0a80989c92549bd70584875c9d6a4"', definition, flags=re.M)
+          Path(os.environ["ORBIT_TEST_TAP"], "Casks/orbit.rb").write_text(definition)
+          PYTEST
       - name: Verify installation and Apple signing
         run: |
           version=$(python3 -c 'import json; print(json.load(open("release.json"))["version"])')
