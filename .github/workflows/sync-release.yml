@@ -68,3 +68,18 @@ jobs:
           git add Casks/orbit.rb release.json
           git commit -m "Update Orbit cask to ${ORBIT_VERSION}"
           git push origin HEAD:main
+
+  website:
+    needs: [discover, publish]
+    if: always() && needs.discover.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Reconcile the website with the verified release
+        env:
+          NETLIFY_ORBIT_RELEASE_HOOK: ${{ secrets.NETLIFY_ORBIT_RELEASE_HOOK }}
+        run: python3 scripts/refresh_website.py
