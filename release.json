@@ -2,7 +2,7 @@
   "schema": 1,
   "version": "0.2.4-beta.14.1",
   "appVersion": "0.2.4",
-  "build": "23",
+  "build": "24",
   "sha256": "7361a4c79c652079f198b91b43591254bbde92499c51c083b662b5f6fd78f362",
   "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.4-beta.14.1/orbit-mac.zip",
   "releaseURL": "https://github.com/yifan117/yq-orbit/releases/tag/v0.2.4-beta.14.1",
