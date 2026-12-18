@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "version": "0.2.7-beta.17",
+  "version": "0.2.7-beta.17.1",
   "appVersion": "0.2.7",
-  "build": "31",
-  "sha256": "cb31b30ad9fbd7cb9fdb25638fea285ec5f940bc15e06fa084c89548e4871ce3",
-  "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.7-beta.17/orbit-mac.zip",
-  "releaseURL": "https://github.com/yifan117/yq-orbit/releases/tag/v0.2.7-beta.17",
+  "build": "33",
+  "sha256": "869f1150eb2af145619ffc5fb0e31d2d8b45fbe7488beeccc99711c358fcc852",
+  "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.7-beta.17.1/orbit-mac.zip",
+  "releaseURL": "https://github.com/yifan117/yq-orbit/releases/tag/v0.2.7-beta.17.1",
   "minimumSystemVersion": "14.0",
   "architecture": "arm64",
   "bundleIdentifier": "com.yifan117.Orbit",
   "teamIdentifier": "3DGB376AF8",
   "installer": {
     "type": "dmg",
-    "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.7-beta.17/Orbit.dmg",
-    "sha256": "82d3a3072d74c5aa1277d84ee266ed9eecb96f2f055017f5d1acf03504c46c5a",
-    "size": 38388038
+    "downloadURL": "https://github.com/yifan117/yq-orbit/releases/download/v0.2.7-beta.17.1/Orbit.dmg",
+    "sha256": "0dae834001b31003a38b754f66ca3cdfa70645168b9717f4c13de049c9a57b59",
+    "size": 38388037
   }
 }
