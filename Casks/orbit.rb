@@ -1,6 +1,6 @@
 cask "orbit" do
-  version "0.2.11-beta.21"
-  sha256 "400978238b334c475b8b6a7d10f7ee10b32368a890692378477a2db325ef98bd"
+  version "0.2.12-beta.22"
+  sha256 "1783ded2d0207290f74b75ed3c22ccc66b2766a457fe347d3e887b3ad6f9dcf4"
 
   url "https://github.com/yifan117/yq-orbit/releases/download/v#{version}/orbit-mac.zip"
   name "Orbit"
